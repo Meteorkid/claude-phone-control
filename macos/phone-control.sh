@@ -8,7 +8,7 @@
 #   status   显示当前状态
 #   restart  先 stop 再 start
 
-PASSPHRASE="599975"
+PASSPHRASE="000000"
 TOKEN_REFRESH_PID_FILE="/tmp/phone-control-refresh.pid"
 
 # ── 工具函数 ──────────────────────────────────────────

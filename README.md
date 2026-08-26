@@ -6,6 +6,8 @@
 
 > 🎉 **已支持 Windows！** 使用 PowerShell 脚本，完整功能等价于 macOS 版本。
 
+> 下载 · 文档 · 更新：<https://www.imagentx.top/zh/products/claude-phone-control>
+
 ## 效果
 
 ```

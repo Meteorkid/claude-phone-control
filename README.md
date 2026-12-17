@@ -8,6 +8,25 @@
 
 > 下载 · 文档 · 更新：<https://www.imagentx.top/zh/products/claude-phone-control>
 
+## 试用与激活（官方分发版）
+
+官方分发版脚本（macOS / Windows）首次运行 `start` 时自动开始 **7 天免费试用**，无需注册账号。试用或授权到期后，`start` / `restart` 会锁定手机远程控制功能；`stop`、`status`、`activate`、`license-status`、`deactivate` 仍可使用，连接密码等配置与授权记录不会被删除。正在运行的会话不会被强制中断，但授权到期（含离线宽限）后后台不再刷新 token，远程入口会随 token 过期自然失效。
+
+| 操作 | macOS | Windows |
+|------|-------|---------|
+| 开始试用 / 启动 | `bash macos/phone-control.sh start` | `.\windows\phone-control.ps1 start` |
+| 输入激活码 | `bash macos/phone-control.sh activate <激活码>` | `.\windows\phone-control.ps1 activate <激活码>` |
+| 查看授权状态 | `bash macos/phone-control.sh license-status` | `.\windows\phone-control.ps1 license-status` |
+| 解绑本机设备 | `bash macos/phone-control.sh deactivate` | `.\windows\phone-control.ps1 deactivate` |
+
+- **离线宽限**：授权租约到期后若无法连接授权服务器，最多宽限 3 天；服务器明确拒绝（撤销、试用已用完等）不适用宽限。首次运行恰好离线时，试用会先在本机暂记 7 天，联网后以服务器判定为准。
+- **价格（待确认）**：激活码建议价 **¥6.9**，最终价格、购买入口、每码可激活的设备数上限与支持范围以[产品页](https://www.imagentx.top/zh/products/claude-phone-control)为准，本文不构成开售承诺。
+- **授权数据**：脚本只向授权服务器发送 `productId`、本机生成的 `deviceId`、计算机名 `deviceName`，激活时另发送激活码，刷新/解绑时另发送 `deviceToken`；不发送连接密码与 Claude Code 会话内容。授权记录保存在 macOS 的 `~/.claude-phone-control/license.json`、Windows 的 `%APPDATA%\ClaudePhoneControl\license.json`，卸载脚本不会删除它（试用记录不随卸载重置）；已激活用户卸载前请先 `deactivate` 解绑以释放设备名额。
+- **联调覆盖**：可用环境变量 `CLAUDE_PHONE_CONTROL_LICENSE_BASE_URL` 覆盖授权服务器地址（默认 `https://www.imagentx.top`），`CLAUDE_PHONE_CONTROL_STATE_DIR` 覆盖授权记录目录。脚本内不硬编码任何密钥，激活码也不会落盘保存。
+- **退出码**：授权锁定退出码为 `2`，其他启动失败为 `1`，方便开机自启动/计划任务判断。
+
+> **关于 MIT 开源与付费激活（请先读）**：本仓库以 MIT 许可证开源。MIT 允许任何人使用、复制、修改和分发本软件，因此**依法自行修改源码后运行，不受上述试用/激活机制限制**，本项目也不声称能防止修改源码绕过激活。付费激活购买的是官方分发版的使用授权与后续维护支持（具体范围待确认，以产品页为准）；是否付费完全自愿，不付费不影响你按 MIT 条款使用源码的权利。
+
 ## 效果
 
 ```
@@ -620,6 +639,9 @@ claude-phone-control/
 │   ├── phone-control.ps1                  # 主脚本（PowerShell 版本）
 │   ├── install.ps1                        # 一键安装脚本
 │   └── uninstall.ps1                      # 一键卸载脚本
+├── tests/                                 # 授权逻辑测试（Mock API，不访问生产服务器）
+│   ├── Test-License.ps1                   # PowerShell 测试（5.1 / pwsh 7）
+│   └── test-license.sh                    # Bash 测试
 ├── docs/                                  # 文档资源
 │   └── images/                            # 图片资源
 ├── examples/                              # 示例配置
@@ -738,4 +760,14 @@ cargo uninstall aoe
 
 ## License
 
-MIT
+MIT。试用/激活机制只作用于官方分发版脚本的默认行为；按 MIT 条款自行修改源码运行不受其限制，详见上文「试用与激活」。
+
+运行授权测试（离线 Mock，不访问生产服务器）：
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tests\Test-License.ps1
+```
+
+```bash
+bash tests/test-license.sh
+```

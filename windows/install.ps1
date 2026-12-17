@@ -77,6 +77,12 @@ function Install-PhoneControl {
     Write-Host "🛑 停止服务：" -ForegroundColor Yellow
     Write-Host "   .\phone-control.ps1 stop"
     Write-Host ""
+    Write-Host "🎁 试用与激活：" -ForegroundColor Yellow
+    Write-Host "   首次运行 start 自动开始 7 天免费试用；到期后 start/restart 锁定，配置保留。"
+    Write-Host "   输入激活码: .\phone-control.ps1 activate <激活码>"
+    Write-Host "   查看授权:   .\phone-control.ps1 license-status"
+    Write-Host "   解绑本机:   .\phone-control.ps1 deactivate"
+    Write-Host ""
 }
 
 # ── 卸载函数 ──────────────────────────────────────────
@@ -112,6 +118,9 @@ function Uninstall-PhoneControl {
     Write-Host ""
 
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
+    Write-Host "💡 授权记录保留在 %APPDATA%\ClaudePhoneControl\license.json（试用记录不随卸载清除）；" -ForegroundColor Gray
+    Write-Host "   如已激活且要释放设备名额，请在卸载前先运行 phone-control.ps1 deactivate 解绑。" -ForegroundColor Gray
+    Write-Host ""
     Write-Host "  ✅ 卸载完成！" -ForegroundColor Green
     Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
     Write-Host ""

@@ -38,6 +38,9 @@ Write-Host "━━━━━━━━━━━━━━━━━━━━━━�
 Write-Host "  ✅ 卸载完成！" -ForegroundColor Green
 Write-Host "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━" -ForegroundColor Cyan
 Write-Host ""
+Write-Host "💡 授权记录保留在 %APPDATA%\ClaudePhoneControl\license.json（试用记录不随卸载清除）；" -ForegroundColor Gray
+Write-Host "   如已激活且要释放设备名额，请先运行 phone-control.ps1 deactivate 解绑再卸载。" -ForegroundColor Gray
+Write-Host ""
 Write-Host "💡 提示: Tailscale 和 AoE 需要手动卸载" -ForegroundColor Yellow
 Write-Host "   • Tailscale: 设置 → 应用 → 卸载"
 Write-Host "   • AoE: cargo uninstall aoe"

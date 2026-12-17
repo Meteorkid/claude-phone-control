@@ -33,4 +33,7 @@ if [ -f "$HOME/phone-control.sh" ]; then
 fi
 
 echo ""
+echo "💡 授权记录保留在 ~/.claude-phone-control/license.json（试用记录不随卸载清除）；"
+echo "   如已激活且要释放设备名额，请先运行 bash ~/phone-control.sh deactivate 解绑再卸载。"
+echo ""
 echo "🎉 卸载完成"

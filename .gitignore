@@ -1,2 +1,5 @@
 *.log
 .DS_Store
+# 授权记录含 deviceToken，切勿提交
+license.json
+.claude-phone-control/
